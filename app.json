@@ -13,15 +13,26 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "음성 인식을 위해 마이크 접근 권한이 필요합니다."
+      }
     },
     "android": {
+      "package": "com.vov1234.visionofvision",
+      "edgeToEdgeEnabled": true,
+
+     
+      "permissions": ["RECORD_AUDIO"],
+
+     
+      "usesCleartextTraffic": true,
+
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true,
-      "package": "com.vov1234.visionofvision"
+      }
+      
     },
     "web": {
       "favicon": "./assets/favicon.png"

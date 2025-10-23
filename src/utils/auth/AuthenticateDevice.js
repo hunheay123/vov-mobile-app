@@ -1,25 +1,21 @@
-import { getDeviceId } from "./GetDeviceId";
-import Constants from "expo-constants";
-
-const API_BASE_URL = Constants.expoConfig.extra.Auth_API_BASE_URL;
+import { getDeviceId } from './GetDeviceId';
 
 export const authenticateDevice = async () => {
-  try {
+    console.log("3 인증 시작");
+    // 토큰없이 deviceId로 인증 시작
     const deviceId = await getDeviceId();
-
-    const response = await fetch(`${API_BASE_URL}/auth/deviceId`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ deviceId }),
+    const response = await fetch('http://3.37.7.103:5006/auth/deviceId',{
+        method: 'POST',
+        headers:{
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({deviceId}),
     });
 
-    if (!response.ok) {
-      throw new Error("Failed to authenticate device");
+    console.log("DB까지는 성공");
+    if(!response.ok){
+        throw new Error('Failed to authenticate device');
     }
 
     return deviceId;
-  } catch (error) {
-    console.error("authenticateDevice Error:", error);
-    throw error;
-  }
-};
+}

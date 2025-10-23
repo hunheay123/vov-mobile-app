@@ -1,46 +1,54 @@
 import React, { useEffect, useState } from "react";
-import SpeechSetting from "../../utils/SpeechSetting";
-import { speakWithOptions, stopSpeech } from "../../utils/speechHelper";
+// import 변경
+// 상대 경로로 수정:
+import SpeechSetting from '../../utils/SpeechSetting'; // 수정된 상대 경로
+
+import * as Speech from "expo-speech";
 import { TouchableOpacity, StyleSheet, View } from "react-native";
 
-export default function SettingSpeech({ navigation }) {
+export default function SettingSpeech({navigation}){
   const [rate, setRate] = useState(1.0);
   const [pitch, setPitch] = useState(1.0);
   const speechSettingSpeak = () => {
-    speakWithOptions("음성설정");
-  };
+    Speech.speak("음성설정");
+  }
 
-  const nextButton = (changeRate, changePitch) => {
-    speakWithOptions("저장", { rate: changeRate, pitch: changePitch });
+  const nextButton = (changeRate, changePitch) =>{
+    Speech.speak("저장",{
+      rate: changeRate,
+      pitch: changePitch
+    })
 
     setTimeout(() => {
-      navigation.replace("SettingMain", {
+      navigation.replace("SettingMain",{
         rate: changeRate,
-        pitch: changePitch,
-      });
-    });
-  };
+        pitch: changePitch
+      }); // 전환할 화면 설정
+    }); 
+  }
 
-  const handleRateChange = (newRate) => {
+  const handleRateChange = (newRate) =>{
     setRate(newRate);
-  };
+  }
 
-  const handlePitchChange = (newPitch) => {
+  const handlePitchChange = (newPitch) =>{
     setPitch(newPitch);
-  };
+  }
 
   useEffect(() => {
     speechSettingSpeak();
-    return () => stopSpeech();
   }, []);
 
   return (
-    <SpeechSetting
+      <SpeechSetting
+      navigation={navigation}               // ✅ navigation을 내부에서 사용하므로 prop 전달
       onSaveComplete={nextButton}
       rateChange={handleRateChange}
       pitchChange={handlePitchChange}
     />
   );
+    
+  
 }
 
 const styles = StyleSheet.create({
@@ -49,16 +57,16 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     textAlign: "center",
   },
-  nextButton: {
+  nextButton:{
     backgroundColor: "#4FC3F7",
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 8,
     marginHorizontal: 6,
   },
-  skipText: {
+  skipText:{
     fontSize: 30,
     color: "#FFFFFF",
     textAlign: "center",
-  },
+  }
 });

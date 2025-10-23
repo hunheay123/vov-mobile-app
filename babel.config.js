@@ -1,13 +1,16 @@
-module.exports = function (api) {
+module.exports = function(api) {
   api.cache(true);
   return {
     presets: ['babel-preset-expo'],
     plugins: [
-      ['module:react-native-dotenv', {
-        moduleName: '@env',
-        path: '.env',
-        safe: false,
-        allowUndefined: true
+      ['module-resolver', {
+        alias: {
+          '@services': './src/services',
+          '@screens': './src/screens',
+          '@components': './src/components',
+          '@utils': './src/utils',
+          '@assets': './assets',
+        }
       }]
     ]
   };

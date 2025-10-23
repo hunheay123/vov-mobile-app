@@ -1,8 +1,9 @@
-// src/services/useAutoSTT.js
+
 import { useEffect, useRef } from 'react';
 import { Audio } from 'expo-av';
 import * as Speech from 'expo-speech';
-import chimeDefault from '../../assets/ding-36029.mp3';
+import chimeDefault from '../../../assets/ding-36029.mp3';
+
 
 /** 전역 STT 락(동시 마이크 점유 방지) */
 let GLOBAL_OWNER_TOKEN = null;
