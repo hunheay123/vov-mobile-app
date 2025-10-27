@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "VisionOfVision",
-    "slug": "VisionOfVision",
+    "slug": "vov",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -12,43 +12,38 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "ios": {
-      "supportsTablet": true,
-      "infoPlist": {
-        "NSMicrophoneUsageDescription": "음성 인식을 위해 마이크 접근 권한이 필요합니다."
-      }
-    },
+    "ios": { "supportsTablet": true },
     "android": {
-      "package": "com.vov1234.visionofvision",
-      "edgeToEdgeEnabled": true,
-
-     
-      "permissions": ["RECORD_AUDIO"],
-
-     
-      "usesCleartextTraffic": true,
-
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
-      
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.vov1234.visionofvision",
+      "permissions": ["INTERNET", "CAMERA", "RECORD_AUDIO", "ACCESS_FINE_LOCATION"]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
+    "web": { "favicon": "./assets/favicon.png" },
     "extra": {
-      "eas": {
-        "projectId": "e2746c78-4794-41f1-8995-0f05a83a9044"
-      }
+      "eas": { "projectId": "ad567a1b-2e3a-4576-9c0c-2e3cd7f39f3d" }
     },
     "plugins": [
       [
         "expo-build-properties",
         {
-          "android": { "usesCleartextTraffic": true }
+          "android": {
+            "usesCleartextTraffic": true,
+            "compileSdkVersion": 35,
+            "targetSdkVersion": 35,
+            "minSdkVersion": 24,
+            "gradleProperties": {
+              "android.useAndroidX": true,
+              "android.enableJetifier": true
+            }
+          }
         }
-      ]
+      ],
+      "./plugins/withAppComponentFactory.js",
+      "./plugins/withExcludeSupport.js"
     ]
   }
 }

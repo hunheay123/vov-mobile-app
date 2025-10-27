@@ -1,17 +1,22 @@
-module.exports = function(api) {
+module.exports = function (api) {
   api.cache(true);
   return {
     presets: ['babel-preset-expo'],
     plugins: [
-      ['module-resolver', {
-        alias: {
-          '@services': './src/services',
-          '@screens': './src/screens',
-          '@components': './src/components',
-          '@utils': './src/utils',
-          '@assets': './assets',
+      [
+        'module-resolver',
+        {
+          alias: {
+            '@services': './src/services',
+            '@screens': './src/screens',
+            '@components': './src/components',
+            '@utils': './src/utils',
+            '@assets': './assets'
+          }
         }
-      }]
+      ],
+    
+      'react-native-reanimated/plugin'
     ]
   };
 };
