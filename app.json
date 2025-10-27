@@ -6,7 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+
+    "newArchEnabled": true,                
+
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -20,30 +22,22 @@
       },
       "edgeToEdgeEnabled": true,
       "package": "com.vov1234.visionofvision",
-      "permissions": ["INTERNET", "CAMERA", "RECORD_AUDIO", "ACCESS_FINE_LOCATION"]
+      "permissions": ["INTERNET","CAMERA","RECORD_AUDIO","ACCESS_FINE_LOCATION"]
     },
     "web": { "favicon": "./assets/favicon.png" },
     "extra": {
       "eas": { "projectId": "ad567a1b-2e3a-4576-9c0c-2e3cd7f39f3d" }
     },
     "plugins": [
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "usesCleartextTraffic": true,
-            "compileSdkVersion": 35,
-            "targetSdkVersion": 35,
-            "minSdkVersion": 24,
-            "gradleProperties": {
-              "android.useAndroidX": true,
-              "android.enableJetifier": true
-            }
-          }
+      ["expo-build-properties", {
+        "android": {
+          "usesCleartextTraffic": true,
+          "compileSdkVersion": 35,
+          "targetSdkVersion": 35,
+          "minSdkVersion": 24,
+          "extraProguardRules": "-keep class com.swmansion.reanimated.** { *; }\n-keep class com.facebook.react.turbomodule.** { *; }\n-dontwarn javax.annotation.**"
         }
-      ],
-      "./plugins/withAppComponentFactory.js",
-      "./plugins/withExcludeSupport.js"
+      }]
     ]
   }
 }
