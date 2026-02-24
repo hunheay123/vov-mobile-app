@@ -17,17 +17,3 @@ src/
         ├── GuideOverlay.js      - 네비게이션 오버레이 UI
         ├── FavoritesList.js     - 즐겨찾기 목록 UI
         └── SearchDestination.js  - 목적지 검색 UI
-
-
-
-
-.env 파일 루트 폴더에 생성해서 해당 내용 복붙하기
-->
-
-YOLO_API_BASE_URL=http://3.37.7.103:5000
-OCR_API_BASE_URL=http://3.37.7.103:5002
-Auth_API_BASE_URL=http://3.37.7.103:5006
-Speech_API_BASE_URL=http://3.37.7.103:5008
-Favorites_API_BASE_URL=http://3.37.7.103:5010
-INSTAGRAM_URL = https://www.instagram.com/vovproject_dd/
-TMAP_API_KEY=PPJvzTZ1zg5PFbPCmajGn77jpjUPP3xF1X5dCzhu
